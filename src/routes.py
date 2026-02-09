@@ -62,5 +62,29 @@ def create_user():
     return jsonify(new_user.serialize()), 201
     
 
+@api.route("/characters/<int:character_id>", methods=["DELETE"])
+def delete_character(character_id):
+    character = Character.query.get(character_id)
+    if not character:
+        return jsonify({"error": "Character not found"}), 404
+    
+    db.session.delete(character)
+    db.session.commit()
+    
+    return jsonify({"message": "Character deleted successfully"}), 200
+
+
+@api.route("/locations/<int:location_id>", methods=["DELETE"])
+def delete_location(location_id):
+    location = Locations.query.get(location_id)
+    if not location:
+        return jsonify({"error": "Location not found"}), 404
+    
+    db.session.delete(location)
+    db.session.commit()
+    
+    return jsonify({"message": "Location deleted successfully"}), 200
+
+
 
 
